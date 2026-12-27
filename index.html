@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!--
+  辛飞扬作品集 · GitHub Pages
+  将这个文件和 6 个素材文件放在同一个发布目录中。文件名区分大小写。
+  播音主持    host.jpg    host1.mp4    host2.mp4
+  新闻采编    news.jpg    news1.mp4    news2.mp4
+  如需改标题，搜索相应视频文件名，在其下方的 h2 标签中改文字。
+  如需将素材放到子目录，只改 img 和 video 的 src，例如 ./videos/host1.mp4 。
+-->
+<title>辛飞扬 · 个人作品集</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#142f50;--blue:#267adb}
+body{margin:0;background:linear-gradient(180deg,#f1f9ff 0,white 44%,#fff 85%,#f6fbff);color:var(--ink);font-family:"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+main{width:min(86%,1150px);margin:auto;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:clamp(36px,7vh,96px) 0 32px}
+header{text-align:center;margin-bottom:clamp(34px,6.4vh,72px)}
+h1{margin:0;display:flex;align-items:center;justify-content:center;gap:18px;font-size:clamp(34px,3.3vw,54px);letter-spacing:.105em;line-height:1.35;font-weight:650}
+h1 span{border-left:1px solid #adc9e4;padding-left:20px;font-size:.61em;font-weight:400;letter-spacing:.15em;line-height:1.1;color:#355778}
+header p{color:#49779e;font-size:11px;letter-spacing:.32em;margin:14px auto 0;text-indent:.32em;font-weight:500}
+header p i{display:inline-block;width:4px;height:4px;border-radius:50%;vertical-align:middle;margin:0 14px;background:#69adf2}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(24px,3.2vw,48px)}
+a{font:inherit;text-align:left;background:none;color:inherit;cursor:pointer;border:0;padding:0;display:block;width:100%;border-radius:14px;outline-offset:8px;-webkit-tap-highlight-color:transparent}
+a:focus-visible{outline:3px solid #2070c5}
+.cover{isolation:isolate;aspect-ratio:1.5;overflow:hidden;position:relative;display:grid;place-items:center;border-radius:16px;background:linear-gradient(145deg,#e8f7ff 2%,#c9e8ff 55%,#9fceff);box-shadow:0 12px 30px -18px #3775b457;transition:box-shadow .3s}
+.host .cover{background:linear-gradient(31deg,#b1d7ff,#def3ff 84%)}
+.cover:before,.cover:after{content:"";position:absolute;z-index:-1;border:1px solid #ffffff6b;width:150%;height:98%;border-radius:50%;background:linear-gradient(168deg,#ffffff75,transparent 55%);transform:rotate(-22deg);left:-24%;top:61%}
+.cover:after{transform:rotate(-34deg);top:54%;left:-14%;background:linear-gradient(180deg,#e9f9ff66,transparent 34%)}
+.host .cover:before{transform:rotate(22deg);left:-26%}
+.host .cover:after{transform:rotate(34deg);left:-36%}
+.art{width:20%;color:#4d98dc;stroke-width:1.6;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;transition:transform .4s}
+.corner{position:absolute;inset:6% 4%;background:linear-gradient(white,white) left top,linear-gradient(white,white) left top,linear-gradient(white,white) right top,linear-gradient(white,white) right top,linear-gradient(white,white) left bottom,linear-gradient(white,white) left bottom,linear-gradient(white,white) right bottom,linear-gradient(white,white) right bottom;background-size:18px 1.5px,1.5px 18px;background-repeat:no-repeat;opacity:.92}
+.cover img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;z-index:1;transition:transform .55s}
+.caption{display:flex;align-items:center;gap:18px;padding:24px 3px 0}
+.title{display:block;font-size:clamp(23px,2.1vw,32px);font-weight:600;letter-spacing:.095em;line-height:1.3}
+.en{font-size:10px;font-weight:500;color:#55779a;letter-spacing:.22em;margin-top:7px;display:block}
+.count{font-size:13px;letter-spacing:.04em;color:#52708e;margin-left:auto;white-space:nowrap}
+.arrow{width:43px;height:43px;border-radius:50%;border:1px solid #b8d8f6;display:grid;place-items:center;color:var(--blue);transition:background .25s,color .25s,border-color .25s}
+.arrow svg{width:52%;fill:none;stroke:currentColor;stroke-width:1.6}
+footer{margin-top:clamp(44px,9vh,112px);display:flex;align-items:center;justify-content:center;gap:18px;color:#7cb9f2}
+footer:before,footer:after{content:"";height:1px;background:linear-gradient(90deg,transparent,#c5e1f8);width:min(23%,180px)}
+footer:after{transform:scaleX(-1)}
+footer svg{width:75px;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+@media(hover:hover){
+ a:hover .cover{box-shadow:0 16px 45px -20px #3572ae7a}
+ a:hover .art,a:hover img{transform:scale(1.04)}
+ a:hover .arrow{background:#3085de;color:white;border-color:#3085de}
+}
+@media(max-width:720px){
+ main{width:min(89%,475px);padding:34px 0 24px}
+ .grid{grid-template-columns:1fr;gap:30px}
+ h1{font-size:30px;gap:14px}h1 span{padding-left:15px}
+ header{margin-bottom:30px}header p{font-size:9px;margin-top:10px}
+ .cover{border-radius:13px}.caption{padding:13px 1px 0;gap:12px}
+ .title{font-size:21px}.en{font-size:9px;margin-top:4px}.count{font-size:12px}
+ .arrow{width:35px;height:35px}footer{margin-top:29px}footer svg{width:62px}
+}
+
+a{text-decoration:none}
+[hidden]{display:none!important}
+.entry,article{position:relative;min-width:0}
+.section{display:none}
+.section:target{display:block}
+.section:target~#home{display:none}
+nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:clamp(38px,7vh,84px);border-bottom:1px solid #d4e7f7;padding:0 0 17px;gap:10px}
+nav a{display:flex;width:auto;align-items:center;gap:9px;color:#335c84;font-size:15px;padding:6px 0}
+nav a:hover{color:#176dc4}
+nav svg{width:21px;stroke:currentColor;fill:none;stroke-width:1.6}
+nav b{font-weight:600;font-size:19px;letter-spacing:.14em}
+.section h1{font-size:clamp(29px,3.2vw,43px)}
+.section header{margin-bottom:clamp(26px,5vh,55px)}
+.player{overflow:hidden;position:relative;aspect-ratio:16/9;background:linear-gradient(140deg,#e3f5ff,#c4e2fc);border-radius:15px;box-shadow:0 12px 30px -20px #3775b45c}
+article:nth-child(2) .player{background:linear-gradient(35deg,#c6e6ff,#ebf7ff)}
+.missing{width:100%;height:100%;display:grid;place-items:center;padding:15px;color:#305778;font-size:15px}
+video{display:block;width:100%;height:100%;object-fit:contain;background:#07172a}
+.meta{display:flex;gap:13px;align-items:center;margin:18px 1px 0}
+.num{font-size:14px;letter-spacing:.1em;font-variant-numeric:tabular-nums;color:#286dad;padding-right:13px;border-right:1px solid #b6d5ee;flex:none}
+h2{font-size:clamp(18px,1.55vw,24px);line-height:1.45;margin:0;font-weight:600;overflow-wrap:anywhere}
+.section:target~footer{margin-top:32px}
+@media(max-width:720px){
+ nav{margin-bottom:25px;padding-bottom:14px}
+ nav b{font-size:17px}
+ nav a{font-size:13px;gap:5px}
+ nav svg{width:17px}
+ .meta{margin-top:12px;gap:10px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<section class="section" id="presenting" aria-label="播音主持">
+<nav aria-label="播音主持导航"><a href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M11 5L4 12 11 19"/></svg>返回首页</a><b>辛飞扬</b><a href="#journalism">新闻采编<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12H20M13 5L20 12 13 19"/></svg></a></nav>
+<header><h1>播音主持</h1><p lang="en">PRESENTING</p></header>
+<div class="grid">
+<article>
+  <!-- 播音主持 · 第1部 -->
+  <div class="player">
+    <video src="./host1.mp4" controls playsinline preload="none" aria-labelledby="host1-title" onerror="this.hidden=true;this.nextElementSibling.hidden=false">请使用支持视频播放的浏览器。</video>
+    <div class="missing" role="status" hidden>视频暂时无法播放</div>
+  </div>
+  <div class="meta">
+    <span class="num">01</span>
+    <h2 id="host1-title">文旅体验 · 虎跑泉试新茶</h2>
+  </div>
+</article>
+
+<article>
+  <!-- 播音主持 · 第2部 -->
+  <div class="player">
+    <video src="./host2.mp4" controls playsinline preload="none" aria-labelledby="host2-title" onerror="this.hidden=true;this.nextElementSibling.hidden=false">请使用支持视频播放的浏览器。</video>
+    <div class="missing" role="status" hidden>视频暂时无法播放</div>
+  </div>
+  <div class="meta">
+    <span class="num">02</span>
+    <h2 id="host2-title">新闻评论 · 姑妈篮球赛</h2>
+  </div>
+</article>
+</div>
+
+</section>
+<section class="section" id="journalism" aria-label="新闻采编">
+<nav aria-label="新闻采编导航"><a href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M11 5L4 12 11 19"/></svg>返回首页</a><b>辛飞扬</b><a href="#presenting">播音主持<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12H20M13 5L20 12 13 19"/></svg></a></nav>
+<header><h1>新闻采编</h1><p lang="en">JOURNALISM</p></header>
+<div class="grid">
+<article>
+  <!-- 新闻采编 · 第1部 -->
+  <div class="player">
+    <video src="./news1.mp4" controls playsinline preload="none" aria-labelledby="news1-title" onerror="this.hidden=true;this.nextElementSibling.hidden=false">请使用支持视频播放的浏览器。</video>
+    <div class="missing" role="status" hidden>视频暂时无法播放</div>
+  </div>
+  <div class="meta">
+    <span class="num">01</span>
+    <h2 id="news1-title">新媒体现场报道 · 新年地铁</h2>
+  </div>
+</article>
+
+<article>
+  <!-- 新闻采编 · 第2部 -->
+  <div class="player">
+    <video src="./news2.mp4" controls playsinline preload="none" aria-labelledby="news2-title" onerror="this.hidden=true;this.nextElementSibling.hidden=false">请使用支持视频播放的浏览器。</video>
+    <div class="missing" role="status" hidden>视频暂时无法播放</div>
+  </div>
+  <div class="meta">
+    <span class="num">02</span>
+    <h2 id="news2-title">评论vlog · AI主播</h2>
+  </div>
+</article>
+</div>
+
+</section>
+<section id="home">
+<header><h1>辛飞扬<span>个人作品集</span></h1><p>XIN FEIYANG<i></i>PORTFOLIO</p></header>
+<div class="grid">
+<div class="entry host"><a href="#presenting" aria-label="查看播音主持的两部作品">
+<span class="cover">
+<svg class="art" viewBox="0 0 100 100" aria-hidden="true">
+<rect x="36" y="17" width="28" height="44" rx="14" fill="#ffffff5e"/>
+<path d="M27 45V47A23 23 0 0 0 73 47V45M50 70V82M37 82H63M36 32H43M36 39H43M36 46H43M57 32H64M57 39H64M57 46H64" stroke-width="2.15"/>
+<path d="M19 34V48M12 38V44M81 34V48M88 38V44"/>
+</svg><span class="corner"></span>
+<img src="./host.jpg" alt="" onerror="this.hidden=true">
+</span>
+<span class="caption"><span><span class="title">播音主持</span><span class="en" lang="en">PRESENTING</span></span><span class="count">2 部作品</span><span class="arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12H20M13 5L20 12 13 19"/></svg></span></span>
+</a></div>
+<div class="entry"><a href="#journalism" aria-label="查看新闻采编的两部作品">
+<span class="cover">
+<svg class="art" viewBox="0 0 100 100" aria-hidden="true">
+<g fill="#ffffff5e"><rect x="17" y="35" width="48" height="35" rx="7"/><path d="M65 46 81 37Q85 35 85 40V65Q85 70 81 68L65 59Z"/></g>
+<path d="M27 35V30Q27 25 32 25H49Q54 25 54 30V35M26 45H36M41 70V78M30 78H52" stroke-width="2.2"/>
+<circle cx="55" cy="45" r="2.5" fill="currentColor" stroke="none"/>
+</svg><span class="corner"></span>
+<img src="./news.jpg" alt="" onerror="this.hidden=true">
+</span>
+<span class="caption"><span><span class="title">新闻采编</span><span class="en" lang="en">JOURNALISM</span></span><span class="count">2 部作品</span><span class="arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12H20M13 5L20 12 13 19"/></svg></span></span>
+</a></div>
+</div>
+</section>
+<footer aria-hidden="true"><svg viewBox="0 0 80 28"><path d="M4 13V15M10 11V17M16 8V20M22 11V17M28 5V23M34 9V19M40 2V26M46 7V21M52 11V17M58 6V22M64 10V18M70 12V16M76 13V15"/></svg></footer>
+</main>
+
+<script>
+const players = Array.from(document.querySelectorAll('video'));
+for (const video of players) {
+  video.addEventListener('play', () => {
+    for (const other of players) if (other !== video) other.pause();
+  });
+}
+function update() {
+  const page = document.querySelector('.section:target') || document.querySelector('#home');
+  for (const video of players) video.pause();
+  // 进入栏目后才读取该栏目的两个视频，避免首页加载所有视频。
+  for (const video of page.querySelectorAll('video')) {
+    if (video.preload === 'none') {
+      video.preload = 'metadata';
+      if (video.readyState === 0 && !video.error) video.load();
+    }
+  }
+  document.title = page.id === 'home' ? '辛飞扬 · 个人作品集' : page.querySelector('h1').textContent + ' · 辛飞扬';
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', update);
+update();
+</script>
+</body></html>
